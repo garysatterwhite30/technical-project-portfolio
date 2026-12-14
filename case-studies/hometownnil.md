@@ -55,7 +55,7 @@ I use three criteria to describe the expected behavior.
 2. If the athlete changes the video link, the previous approval lapses and the profile leaves recruiter view.
 3. Once the coach approves the revised profile, an opted-in athlete with confirmed membership becomes eligible for discovery again.
 
-The application compares the current directory fields with the version the coach approved. The test suite includes examples for an unchanged profile, a new video link, and an updated GPA. The [requirements sample](../artifacts/requirements-and-acceptance.md) connects these and other scenarios to six user stories.
+The [requirements sample](../artifacts/requirements-and-acceptance.md) connects this scenario and other enrollment decisions to six user stories.
 
 ## 3. Deciding when to pause a payment feature
 
@@ -63,9 +63,31 @@ During the pre-launch payment review, I faced a separate question. A sponsor cou
 
 I decided to keep recording what participants were owed and pause payouts from unfunded sources until funding could be confirmed. That preserved the information needed for follow-up and gave the payment feature a specific condition for moving forward.
 
-## How I manage development and review
+## My contributions to the code
 
-I set written rules for development, including which changes require my approval. For example, changes to payment handling, the database structure, or the disclosure process come back to me for a decision. I use Claude Code and ChatGPT to write code, run tests, conduct audits, and draft documentation. I review the proposed changes against the product rules and decide what to approve before a merge.
+I define the business logic, decide how the application should handle exceptions, and review proposed changes before approving a merge. I use Claude Code and ChatGPT to write code, run tests, conduct audits, and draft documentation. I keep approval authority over changes to payment handling, the database structure, and the disclosure process.
+
+These three examples connect my decisions to the TypeScript implementation and the tests that cover them.
+
+### Which edits should trigger a new coach review?
+
+I tied approval to what recruiters can see. The code in `recruitingBoard.ts` groups nine directory fields into a snapshot. When a coach approves a profile, `profileApproval.ts` saves that snapshot. It checks for a match before showing the athlete to recruiters.
+
+The distinction matters for a small edit. The integration test changes the athlete’s bio and checks that the profile stays visible. It then changes the GPA and checks that the profile disappears from recruiter searches. The athlete stays enrolled in both cases.
+
+### What happens if the enrollment job runs twice?
+
+I set the reminder for the fifth business day and gave schools seven business days to confirm a request. The scheduled job in `schoolJoin.ts` records when it sends a reminder and removes expired requests.
+
+The integration test runs the job twice. It checks that the original reminder time stays the same and that the system records only one expiration.
+
+### What if a payout was already waiting for approval?
+
+I wanted to preserve the amount owed while stopping transfers from unfunded sponsor events. Blocking new requests alone would leave previously recorded payouts in the queue. The code in `payoutLimits.ts` checks the funding source again at final approval.
+
+The integration test creates a $50 sponsor-event payout and checks that the final review blocks it. It also checks that the same restriction leaves camp payments and agent commissions subject to their own rules.
+
+## Release planning
 
 My [release and support handoff sample](../artifacts/release-and-handoff.md) shows how I would check operational readiness, walk a reviewer through the enrollment process, and identify who will support the application. It’s a planning example for a product in development.
 
