@@ -2,24 +2,30 @@
 
 ## [HometownNIL · School Recruiting Liaison Program](case-studies/hometownnil.md)
 
-**Product owner · July 2026–present**
+**Product Owner · Elite Strategy Consultants · July 2026–present**
 
-I direct product development for a high school recruiting and name, image, and likeness (NIL) platform. I narrowed the product’s focus to high school athletes and made the Recruiting Liaison Program the first priority for rollout.
+I lead product development for HometownNIL, a high school recruiting and name, image, and likeness (NIL) platform. As founder of Elite Strategy Consultants, I coordinate recruiting work with athletes, parents, coaches, and athletic directors. On the product side, I turn those responsibilities into decisions about what each person can see, change, and approve.
 
-One decision shaped the enrollment process. A family can request to join a school program, but that request alone shouldn’t give the school access to the athlete’s records or make the profile visible to college recruiters. School staff confirm enrollment, and a coach separately approves the profile that recruiters can see.
+## What I own
 
-## Explore the project
+**Product strategy and scope.** I shifted the first release from a broad marketplace to a school recruiting program. I prioritized the steps a family and a school need to complete together, from joining a roster to approving a profile for college recruiters. I kept marketplace and agency features for later releases.
 
-| Document | What you’ll find |
+**Requirements and acceptance criteria.** I defined separate responsibilities for high school coaches and college recruiters. A high school coach reviews the athlete’s profile. A college recruiter sees it only when the athlete has opted in and the school program’s approval requirements are met. If the athlete replaces a highlight video, the coach needs to review the updated profile.
+
+**Delivery and risk.** I review proposed changes before they’re merged and decide which dependencies should hold up a release. During a payment review, I paused payouts tied to unfunded balances while keeping the record of what was owed.
+
+## Work samples
+
+| Document | What it shows |
 | --- | --- |
-| [Product case study](case-studies/hometownnil.md) | How the product scope changed, which decisions I made, and how enrollment and profile approval work |
-| [Requirements and acceptance criteria](artifacts/requirements-and-acceptance.md) | Six user stories covering enrollment, deadlines, consent, and profile visibility, with examples from the test suite |
-| [Release and support handoff](artifacts/release-and-handoff.md) | A proposed release checklist, demonstration outline, and support responsibilities |
+| [Product case study](case-studies/hometownnil.md) | Why I changed the rollout order and how I handled enrollment, access, and payment decisions |
+| [Requirements and acceptance criteria](artifacts/requirements-and-acceptance.md) | Six user stories that connect product rules to expected behavior and test examples |
+| [Release and support handoff](artifacts/release-and-handoff.md) | A proposed plan for checking dependencies, demonstrating the product, and transferring support responsibilities |
 
-## My role
+I prepared the requirements and handoff samples for this portfolio using the project’s design records and implementation. The source code and internal records remain private.
 
-I define requirements, set priorities, and review changes. Claude Code and ChatGPT assist with coding, testing, audits, and drafting. The project uses Next.js, React, TypeScript, Prisma, SQLite, Auth.js, Stripe, Vitest, and GitHub Actions.
+## Development process
 
-The case study draws on the application and its project records. I prepared the requirements and handoff samples for this portfolio in December 2026. The source code and internal records remain private.
+I set the requirements and review changes for approval. I use Claude Code and ChatGPT for coding, testing, audits, and drafting. The application uses Next.js, React, TypeScript, Prisma, SQLite, Auth.js, and Stripe, with Vitest and GitHub Actions.
 
 [GitHub profile](https://github.com/garysatterwhite30)
