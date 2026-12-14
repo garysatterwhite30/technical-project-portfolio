@@ -10,9 +10,11 @@ I lead product development for HometownNIL, a high school recruiting and name, i
 
 **Product strategy and scope.** I shifted the first release from a broad marketplace to a school recruiting program. I prioritized the steps a family and a school need to complete together, from joining a roster to approving a profile for college recruiters. I kept marketplace and agency features for later releases.
 
-**Requirements and acceptance criteria.** I defined separate responsibilities for high school coaches and college recruiters. A high school coach reviews the athlete’s profile. A college recruiter sees it only when the athlete has opted in and the school program’s approval requirements are met. If the athlete replaces a highlight video, the coach needs to review the updated profile.
+**Requirements and acceptance criteria.** I defined separate responsibilities for high school coaches and college recruiters. A high school coach reviews the athlete’s profile. A college recruiter sees it only when the athlete has opted in and the school program’s approval requirements are met.
 
-**Delivery and risk.** I review proposed changes before they’re merged and decide which dependencies should hold up a release. During a payment review, I paused payouts tied to unfunded balances while keeping the record of what was owed.
+**[Code contributions and review](https://github.com/garysatterwhite30/technical-project-portfolio/blob/main/case-studies/hometownnil.md#my-contributions-to-the-code).** I define the rules behind the TypeScript code and review changes before approving a merge. For example, I separated school membership from profile approval. When an athlete replaces a highlight video, the coach must review the update, and the athlete keeps their place on the roster.
+
+**Delivery and risk.** I decide which dependencies should hold up a release. During a payment review, I paused payouts tied to unfunded balances while keeping the record of what was owed.
 
 ## Work samples
 
