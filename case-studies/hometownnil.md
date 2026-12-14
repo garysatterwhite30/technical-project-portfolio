@@ -1,37 +1,37 @@
-# HometownNIL — product direction and AI-assisted delivery
+# HometownNIL — Product ownership and release planning
 
 [Portfolio home](../README.md)
 
-**July 2026–present · Independent project · Product direction, scope, and review**
+**Gary Satterwhite · Product Owner · Elite Strategy Consultants · July 2026–present**
 
-## Product and problem
+A family joins a high school recruiting program through a link. Should that immediately give school staff access to the athlete’s records? Should a college recruiter see the profile? I decided that each step needed its own approval. That decision shaped how HometownNIL handles enrollment, school access, and recruiting visibility.
 
-HometownNIL is a high school recruiting and NIL application involving athletes, parents, school staff, college recruiters, sponsors, and agents. Its current primary focus is the **School Recruiting Liaison Program**: organizing enrollment, coach review, and recruiting support around a shared athlete record.
+## What I’m responsible for
 
-Different participants need different permissions and different views of the same process. A school enrollment request, a confirmed school relationship, and an approved recruiting profile must remain distinct states.
+As founder and managing consultant at Elite Strategy Consultants, I coordinate recruiting work with athletes, families, coaches, and athletic directors. That work includes highlight films, coach outreach, and school partnerships. As HometownNIL’s product owner, I decide which of those activities the application should support first, who is responsible at each step, and what needs to happen before information can be shared.
 
-## My role and use of AI
+I own the roadmap, define user journeys and business rules, and review proposed changes before they’re merged. Three decisions illustrate how I approach that work.
 
-I set the product direction, decided what to build, established operating rules, and reviewed changes before they were merged. Claude, primarily Claude Code, and ChatGPT performed coding, testing, audits, and drafting. I retained the product and financial decisions and identified legal questions requiring resolution.
+## 1. Narrowing the first release
 
-My contribution is product ownership and coordination of AI-assisted delivery. I do not present the generated code as work I wrote unaided or AI-agent coordination as management of a human engineering team.
+HometownNIL began in July 2026 with contracts, deal tracking, and payment workflows for name, image, and likeness (NIL) deals. By November, I had narrowed the audience to high school athletes. I directed the removal of college-only features while keeping college coaches involved as recruiters.
 
-## Product decisions over time
+In December, I made the **School Recruiting Liaison Program** the first rollout priority. School partnerships give families and coaches a reason to use the same system throughout the recruiting process. I wanted the first release to support that relationship from enrollment through profile approval.
 
-| Period | Decision or emphasis | Effect on scope |
+I chose to build on the existing recruiting board, family accounts, and profile directory. I kept the NIL marketplace and partner agency features for later phases and specified that families should only see services available to them. That decision affected sign-up, navigation, and dashboards.
+
+I used the event organizer to decide which events belonged in the first release. Schools could register athletes for program showcases. Athlete-hosted camps and sponsor events could wait for the marketplace.
+
+## 2. Turning enrollment into clear responsibilities
+
+I defined separate roles for the high school coach who reviews an athlete’s information and the college coach who uses it to recruit. I gave schools seven business days to confirm a request so families wouldn’t wait indefinitely.
+
+| Step | Decision I made | What it means for the user |
 | --- | --- | --- |
-| July 2026 | Begin HometownNIL with role-based access, contracts, deal tracking, and payout workflows | Establish the underlying application and participant roles |
-| September–October | Review pre-launch security and payment behavior; pause payouts from unfunded sources | Treat funding prerequisites as a release constraint |
-| November | Narrow the product to high school users and remove college-only product features | Focus the application on a more specific audience while retaining college recruiters as users |
-| December 8–9 | Prioritize the Recruiting Liaison Program and stage the marketplace and partner-agency rollout | Reuse existing application capabilities around a school-led recruiting workflow |
-
-The initial project date and my responsibilities are based on my project history. Current local project records explicitly document the December product decisions and staged rollout. This is an evolving project, not a claim of a completed commercial launch.
-
-## A concrete requirement: enrollment is not approval
-
-A school join link creates an **unconfirmed** enrollment request. It must not immediately give the school access to an athlete's records or expose an unapproved program profile to college recruiters.
-
-The documented design sets a seven-business-day confirmation window, a reminder from business day five, and separate profile approval. Confirmed program membership and approval of the current profile are both needed for discovery, alongside the athlete's recruiting opt-in.
+| A family requests enrollment | A school link creates a pending request. Guardian consent applies to minors. | The family can use the account while the school confirms membership. The link alone gives the school no additional records access. |
+| The school reviews the request | The coach for that sport or authorized school staff can confirm or reject it. Staff get a reminder from business day five and have seven business days to confirm. | If the request expires, the athlete keeps the account and returns to the free tier. |
+| The coach reviews the profile | A school-program athlete must opt in, have confirmed membership, and receive approval for the current profile. | College recruiters can discover the athlete once all three conditions are met. |
+| The athlete edits the profile | Changing a directory field invalidates the previous approval. | The updated profile needs another review before recruiters can see it. |
 
 ```mermaid
 flowchart TD
@@ -43,29 +43,30 @@ flowchart TD
     F -->|Directory fields change| E
 ```
 
-The individual program uses a separate approval path and an **Elite reviewed** label. Free profiles are labeled **Self-reported**. These distinctions communicate who reviewed the information.
+I also had to account for athletes who participate independently. I chose three directory labels so a recruiter could tell who reviewed the information. **Coach approved** applies to school review, **Elite reviewed** to our individual program, and **Self-reported** to a free profile.
 
-## Evidence and validation
+### How I evaluate a change
 
-The local project contains a phased recruiting plan, an enrollment design specification, implementation modules, and tests covering:
+Consider an athlete who replaces a highlight video after a coach approves the profile. The new video could be useful to recruiters, but the coach has never seen it. I want the athlete to keep their school membership while the updated profile goes back for review.
 
-- Unconfirmed enrollment without assigning school membership.
-- Confirmation, rejection, expiration, and repeated-operation handling.
-- Guardian-consent and one-program-at-a-time constraints.
-- Hiding unconfirmed enrollment from a college coach's watchlist.
-- Approval becoming invalid after directory fields change.
-- Individual-program enrollment without assigning a school.
+I use three criteria to describe the expected behavior.
 
-The [requirements and acceptance-criteria sample](../artifacts/requirements-and-acceptance.md) connects these behaviors to user stories and evidence. Test source was inspected for this portfolio; no new test run or production validation is claimed.
+1. If the displayed information stays the same, the existing approval remains valid.
+2. If the athlete changes the video link, the previous approval lapses and the profile leaves recruiter view.
+3. Once the coach approves the revised profile, an opted-in athlete with confirmed membership becomes eligible for discovery again.
 
-## Technical and delivery context
+The application compares the current directory fields with the version the coach approved. The test suite includes examples for an unchanged profile, a new video link, and an updated GPA. The [requirements sample](../artifacts/requirements-and-acceptance.md) connects these and other scenarios to six user stories.
 
-The project uses **Next.js, React, TypeScript, Prisma, SQLite, Auth.js, and Stripe**, with Vitest tests and a GitHub Actions CI configuration. The documented deployment assumes one application instance and persistent storage.
+## 3. Deciding when to pause a payment feature
 
-The [release and support handoff sample](../artifacts/release-and-handoff.md) shows how I would organize remaining release evidence, dependencies, and operational ownership. It is a portfolio sample, not a completed support acceptance record.
+During the pre-launch payment review, I faced a separate question. A sponsor could report a pool of money for an event, but the amount on record didn’t establish that the funds had arrived.
 
-## Current boundaries
+I decided to keep recording what participants were owed and pause payouts from unfunded sources until funding could be confirmed. That preserved the information needed for follow-up and gave the payment feature a specific condition for moving forward.
 
-The roadmap separates the implemented enrollment and profile-approval work from later outreach, reporting, and production-tool phases. The public portfolio summarizes selected records rather than publishing internal business documents, athlete information, or source history.
+## How I manage development and review
 
-This case study demonstrates product scoping, documented decisions, technical requirements, and review of AI-assisted delivery. It does not assert healthcare research experience, regulatory certification, customer adoption, or unmeasured business results.
+I set written rules for development, including which changes require my approval. For example, changes to payment handling, the database structure, or the disclosure process come back to me for a decision. I use Claude Code and ChatGPT to write code, run tests, conduct audits, and draft documentation. I review the proposed changes against the product rules and decide what to approve before a merge.
+
+My [release and support handoff sample](../artifacts/release-and-handoff.md) shows how I would check operational readiness, walk a reviewer through the enrollment process, and identify who will support the application. It’s a planning example for a product in development.
+
+**Technology** · Next.js, React, TypeScript, Prisma, SQLite, Auth.js, Stripe, Vitest, and GitHub Actions
